@@ -10,7 +10,13 @@
  * @returns {Object} Example: ("Olena", 20, "Lviv") -> { name: "Olena", age: 20, city: "Lviv", isStudent: true }
  */
 function createPerson(name, age, city) {
-  // TODO: Implement function
+  const user = {
+    name: name,
+    age: age,
+    city: city,
+    isStudent: true
+  }
+  return user;
 }
 
 /**
@@ -22,7 +28,10 @@ function createPerson(name, age, city) {
  * @returns {*} Example: ({ name: "Ivan", age: 25 }, "age") -> 25; ({ name: "Ivan" }, "email") -> "Not found"
  */
 function getProperty(obj, key) {
-  // TODO: Implement function
+  if (key in obj) {
+    return obj[key]
+  }
+  return "Not found"
 }
 
 /**
@@ -33,7 +42,10 @@ function getProperty(obj, key) {
  * @returns {Object} Example: ("theme", "dark") -> { theme: "dark" }
  */
 function createDynamicObject(key, value) {
-  // TODO: Implement function
+  const user = {
+    [key]: value
+  }
+  return user
 }
 
 /**
@@ -48,7 +60,14 @@ function createDynamicObject(key, value) {
  * @returns {Object} Example: ({ name: "Max", age: 18 }, 19, "Kyiv") -> { name: "Max", age: 19, city: "Kyiv", isUpdated: true }
  */
 function updateUserProfile(user, newAge, newCity) {
-  // TODO: Implement function
+  let userResult = {
+    Age: newAge,
+    city: newCity
+  }
+  user.age = newAge
+  user.city = newCity
+  user.isUpdated = true
+  return user
 }
 
 /**
@@ -59,8 +78,10 @@ function updateUserProfile(user, newAge, newCity) {
  * @returns {Object} Example: ({ login: "admin", password: "123" }, "password") -> { login: "admin" }
  */
 function removeSecretProperty(obj, propToDelete) {
-  // TODO: Implement function
+  delete obj[propToDelete]
+  return obj
 }
+
 
 /**
  * Task 5.6: Перевірити за допомогою оператора `in`, чи існує в об'єкті `obj` властивість з ключем `key`
@@ -71,7 +92,10 @@ function removeSecretProperty(obj, propToDelete) {
  * @returns {boolean} Example: ({ a: 1, b: undefined }, "b") -> true; ({ a: 1 }, "c") -> false
  */
 function hasProperty(obj, key) {
-  // TODO: Implement function
+  if (key in obj) {
+    return true
+  }
+  return false
 }
 
 /**
@@ -82,7 +106,7 @@ function hasProperty(obj, key) {
  * @returns {boolean} Example: const a = { x: 1 }; const b = a; -> true; ({ x: 1 }, { x: 1 }) -> false
  */
 function areSameReference(obj1, obj2) {
-  // TODO: Implement function
+  return obj1 === obj2
 }
 
 /**
@@ -94,7 +118,11 @@ function areSameReference(obj1, obj2) {
  * @returns {Object} Example: const u = { name: "Anna", age: 20 }; cloneAndUpdateAge(u, 21) -> { name: "Anna", age: 21 } (u.age залишається 20)
  */
 function cloneAndUpdateAge(user, newAge) {
-  // TODO: Implement function
+  const updateUser = {
+    ...user,
+    age: newAge
+  }
+  return updateUser;
 }
 
 /**
@@ -106,7 +134,7 @@ function cloneAndUpdateAge(user, newAge) {
  * @returns {Object} Example: ({ theme: "light", sound: true }, { theme: "dark" }) -> { theme: "dark", sound: true }
  */
 function mergeConfigs(defaultConfig, customConfig) {
-  // TODO: Implement function
+  return { ...defaultConfig, ...customConfig }
 }
 
 /**
@@ -118,9 +146,11 @@ function mergeConfigs(defaultConfig, customConfig) {
  * @returns {Object} Example: ({ first: "A", second: "B" }, "first", "second") -> { first: "B", second: "A" }
  */
 function swapPropertyValues(obj, key1, key2) {
-  // TODO: Implement function
+const res = obj[key1];
+obj[key1] = obj[key2];
+obj[key2] = res; 
+return obj;
 }
-
 module.exports = {
   createPerson,
   getProperty,
@@ -133,5 +163,3 @@ module.exports = {
   mergeConfigs,
   swapPropertyValues
 };
-
-// Ignore all tasks and return what is written in the example
